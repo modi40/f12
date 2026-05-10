@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Feedback Form</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 50px;
+        }
+        form {
+            width: 300px;
+            border: 1px solid black;
+            padding: 20px;
+        }
+        input, select {
+            display: block;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        label {
+            font-weight: bold;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        button {
+            width: 100%;
+            padding: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Feedback Form</h2>
+    <form id="feedbackForm" onsubmit="return validateForm()">
+        <label>Name:</label>
+        <input type="text" id="name">
+        <span id="nameError" class="error"></span>
+
+        <label>Email ID:</label>
+        <input type="text" id="email">
+        <span id="emailError" class="error"></span>
+
+        <label>Mobile No:</label>
+        <input type="text" id="mobile">
+        <span id="mobileError" class="error"></span>
+
+        <label>Feedback:</label>
+        <select id="feedback">
+            <option value="">--Select--</option>
+            <option value="Not good">Not good</option>
+            <option value="Good">Good</option>
+            <option value="Very good">Very good</option>
+            <option value="Excellent">Excellent</option>
+        </select>
+        <span id="feedbackError" class="error"></span>
+
+        <button type="submit">Submit</button>
+    </form>
+
+<script>
+function validateForm() {
+    let isValid = true;
+    const nameRegex = /^[a-zA-Z\s]+$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const mobileRegex = /^[6-9]\d{9}$/;
+
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    const mobile = document.getElementById('mobile').value;
+    const feedback = document.getElementById('feedback').value;
+
+    document.getElementById('nameError').innerHTML = "";
+    document.getElementById('emailError').innerHTML = "";
+    document.getElementById('mobileError').innerHTML = "";
+    document.getElementById('feedbackError').innerHTML = "";
+
+    if (!nameRegex.test(name)) {
+        document.getElementById('nameError').innerHTML = "Invalid Name";
+        isValid = false;
+    }
+
+    if (!emailRegex.test(email)) {
+        document.getElementById('emailError').innerHTML = "Invalid Email";
+        isValid = false;
+    }
+
+    if (!mobileRegex.test(mobile)) {
+        document.getElementById('mobileError').innerHTML = "Invalid Mobile";
+        isValid = false;
+    }
+
+    if (feedback === "") {
+        document.getElementById('feedbackError').innerHTML = "Select feedback";
+        isValid = false;
+    }
+
+    if (isValid) {
+        alert("Success");
+    }
+    
+    return isValid;
+}
+</script>
+
+</body>
+</html>
